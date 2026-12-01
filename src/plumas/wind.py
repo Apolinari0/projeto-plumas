@@ -9,6 +9,12 @@ from __future__ import annotations
 import math
 
 
+def uv_from_speed_dir(speed: float, from_deg: float) -> tuple[float, float]:
+    """(velocidade, direção 'de onde vem') -> (u, v). Ex.: vento de norte (0°) -> v < 0."""
+    r = math.radians(from_deg)
+    return (-speed * math.sin(r), -speed * math.cos(r))
+
+
 def wind_speed(u: float, v: float) -> float:
     return math.hypot(u, v)
 

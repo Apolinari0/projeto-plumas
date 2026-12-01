@@ -175,3 +175,14 @@ def test_load_config(monkeypatch):
     assert d.exists()
     p = C.log_experiment(cfg, "01_dados", {"nota": "teste"})
     assert p.exists()
+
+
+def test_associate_center_fallback():
+    prev = [(0, 0, 10, 10)]
+    cur = [(30, 0, 40, 10)]                      # sem sobreposição, centros a 30 px
+    assert T.associate(prev, cur, 0.2) == []
+    assert T.associate(prev, cur, 0.2, max_center_dist=50) == [(0, 0)]
+    assert T.associate(prev, cur, 0.2, max_center_dist=20) == []
+    # IoU tem prioridade sobre distância
+    cur2 = [(25, 0, 35, 10), (2, 0, 12, 10)]
+    assert T.associate(prev, cur2, 0.2, max_center_dist=50) == [(0, 1)]

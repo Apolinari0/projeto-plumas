@@ -14,8 +14,13 @@ def iou_boxes(a, b) -> float:
     return float(inter / ua) if ua > 0 else 0.0
 
 
-def associate(prev_boxes, cur_boxes, iou_threshold: float = 0.2):
-    """Associação gulosa por IoU. Devolve lista de pares (i_prev, j_cur).
+def associate(prev_boxes, cur_boxes, iou_threshold: float = 0.2, max_center_dist: float | None = None):
+    """Associação gulosa entre quadros. Devolve lista de pares (i_prev, j_cur).
+
+    Primeiro pela sobreposição (IoU >= iou_threshold). Se `max_center_dist` for
+    dado (em px), caixas sem sobreposição suficiente ainda podem ser ligadas
+    quando os centros estão a até essa distância: útil para plumas cuja caixa
+    muda muito de forma entre quadros espaçados. Pares por IoU têm prioridade.
 
     Detecções sem par (nascimentos/mortes) ficam de fora; quem chama decide
     o que fazer com elas.
@@ -25,7 +30,11 @@ def associate(prev_boxes, cur_boxes, iou_threshold: float = 0.2):
         for j, c in enumerate(cur_boxes):
             v = iou_boxes(p, c)
             if v >= iou_threshold:
-                cand.append((v, i, j))
+                cand.append((1.0 + v, i, j))
+            elif max_center_dist:
+                d = float(np.hypot((p[0] + p[2] - c[0] - c[2]) / 2, (p[1] + p[3] - c[1] - c[3]) / 2))
+                if d <= max_center_dist:
+                    cand.append((1.0 - d / max_center_dist, i, j))   # sempre < pares por IoU
     cand.sort(reverse=True)
     used_i, used_j, pairs = set(), set(), []
     for _, i, j in cand:

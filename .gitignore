@@ -1,0 +1,31 @@
+# Dados e saídas grandes ficam no Google Drive, não no Git
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.mov
+*.pt
+*.pth
+*.onnx
+*.nc
+*.parquet
+runs/
+yolo_dataset/
+# exceção: figuras finais pequenas do relatório
+!08_avaliacao/figuras/*.png
+
+# Segredos
+.cdsapirc
+.env
+*token*
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema
+.DS_Store

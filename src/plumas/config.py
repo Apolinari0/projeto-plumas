@@ -36,7 +36,8 @@ def find_repo_root(start: str | os.PathLike | None = None) -> Path:
 
 def load_config(path: str | os.PathLike | None = None) -> dict:
     root = find_repo_root()
-    cfg_path = Path(path) if path else root / "config.yaml"
+    # PLUMAS_CONFIG permite usar outro arquivo (ex.: teste rápido) sem editar o principal
+    cfg_path = Path(path or os.environ.get("PLUMAS_CONFIG") or root / "config.yaml")
     with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     cfg["drive_root"] = os.environ.get("PLUMAS_DRIVE_ROOT", cfg["drive_root"])
