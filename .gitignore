@@ -11,7 +11,8 @@
 *.parquet
 runs/
 yolo_dataset/
-# exceção: figuras finais pequenas do relatório
+# exceção: vídeo do projeto e figuras finais pequenas do relatório
+!dados/pluma.mp4
 !08_avaliacao/figuras/*.png
 
 # Segredos
