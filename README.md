@@ -13,8 +13,8 @@ Gravamos com o celular a pluma de uma chaminé. O projeto tem **dois notebooks**
 
 1. Abra o **notebook 1** pelo link acima → *Ambiente de execução → Alterar o tipo → T4 GPU* → *Executar tudo*.
    Ele pede para conectar o Google Drive e salva o modelo em `MyDrive/projeto_plumas/`.
-2. Coloque o vídeo em `MyDrive/projeto_plumas/pluma.mp4` (ou envie quando o notebook pedir).
-3. Abra o **notebook 2**, preencha o **Passo 1** (data, hora, latitude, longitude, direção da câmera) → *Executar tudo*.
+2. Abra o **notebook 2**, preencha o **Passo 1** (data, hora, latitude, longitude, direção da câmera) → *Executar tudo*.
+   O vídeo (`dados/pluma.mp4`) é baixado automaticamente do GitHub.
 
 ## O que cada seção do roteiro usa
 
@@ -31,4 +31,4 @@ Gravamos com o celular a pluma de uma chaminé. O projeto tem **dois notebooks**
 | 9. ERA5 | notebook 2, Passo 8 |
 | 10. Reprodutibilidade | `registro_treino.json` e `registro_analise.json` no Drive |
 
-O vídeo não fica no GitHub. A primeira versão do projeto, maior, está na branch `versao-completa`.
+O vídeo está em `dados/pluma.mp4`. A primeira versão do projeto, maior, está na branch `versao-completa`.
