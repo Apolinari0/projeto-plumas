@@ -5,9 +5,9 @@ Trabalho de Modelagem Computacional (UNIFESP, Profa. Raquel Lobosco).
 Gravamos com o celular a pluma de uma chaminé. O projeto tem **dois notebooks**:
 
 | Notebook | O que faz | GPU | Tempo |
-|---|---|---|---|
-| [`1_treino_yolo.ipynb`](https://colab.research.google.com/github/Apolinari0/projeto-plumas/blob/main/1_treino_yolo.ipynb) | treina o YOLO para achar fumaça com a base pública D-Fire e avalia num teste separado | **sim** (T4) | ~30 min |
-| [`2_analise_video.ipynb`](https://colab.research.google.com/github/Apolinari0/projeto-plumas/blob/main/2_analise_video.ipynb) | usa o YOLO no **nosso vídeo**, recorta a pluma com o SAM, mede, analisa no tempo, testa super-resolução e compara com o vento do ERA5 | opcional | ~10 min |
+|:---:|---|---|---|
+| [`1_treino_yolo.ipynb`](1_treino_yolo.ipynb)<br><br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Apolinari0/projeto-plumas/blob/main/1_treino_yolo.ipynb) | treina o YOLO para achar fumaça com a base pública D-Fire e avalia num teste separado | **sim** (T4) | ~30 min |
+| [`2_analise_video.ipynb`](2_analise_video.ipynb)<br><br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Apolinari0/projeto-plumas/blob/main/2_analise_video.ipynb) | usa o YOLO no **nosso vídeo**, recorta a pluma com o SAM, mede, analisa no tempo, testa super-resolução e compara com o vento do ERA5 | opcional | ~10 min |
 
 ## Como rodar no Colab
 
